@@ -1,0 +1,55 @@
+/* Approved creative engineering design tokens. */
+:root {
+  color-scheme: dark;
+  --color-bg: #09090b;
+  --color-surface: #151518;
+  --color-text: #f5f5f1;
+  --color-muted: #a1a1aa;
+  --color-accent: #5d9fff;
+  --color-on-accent: #09090b;
+  --color-border: #303039;
+  --color-success: #86e2a4;
+  --font-display: 'Space Grotesk Variable', 'Arial', sans-serif;
+  --font-body: 'Inter Variable', 'Arial', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --font-hero: clamp(3rem, 7.5vw, 9rem);
+  --font-section: clamp(2.25rem, 4.3vw, 4.5rem);
+  --font-project: clamp(1.5rem, 2vw, 2rem);
+  --font-body-size: clamp(0.9375rem, 1.25vw, 1.125rem);
+  --font-caption: 0.8125rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --page-gutter: clamp(20px, 4.8vw, 80px);
+  --section-space: clamp(64px, 10vw, 160px);
+  --content-max: 1440px;
+  --card-gap: clamp(12px, 2vw, 24px);
+  --radius-card: clamp(16px, 2vw, 24px);
+  --radius-pill: 999px;
+  --motion-fast: 160ms;
+  --motion-normal: 280ms;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f5f5f1;
+  --color-surface: #ffffff;
+  --color-text: #18181b;
+  --color-muted: #626269;
+  --color-accent: #215dc1;
+  --color-on-accent: #ffffff;
+  --color-border: #dcdcd6;
+  --color-success: #197044;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-normal: 0ms;
+  }
+}
