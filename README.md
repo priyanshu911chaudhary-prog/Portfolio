@@ -19,6 +19,10 @@ Validate the project:
 
 ## Current implementation
 
-Stage 1 establishes the React + TypeScript + Vite foundation, responsive design tokens, self-hosted fonts, persistent theme preference, shared portfolio content, semantic page sections, and accessible navigation.
+- Stage 1: React + TypeScript + Vite foundation, design tokens, self-hosted fonts, persistent theme preference, shared content, and semantic page structure.
+- Stage 2: cinematic two-line particle title, particle backdrop, rotating roles, Star Border call to action, and floating responsive Pill Nav with active-section tracking.
+- Dark, light, and system theme options; reduced-motion and mobile hero fallbacks.
 
-The current homepage is a structural preview, not the final visual design. Cinematic hero, custom navigation, project galleries, case studies, and approved motion components will be developed in subsequent stages.
+The remaining sections are structural previews. Stage 3 will introduce the selected-work Magic Bento showcase; expertise, creative lab, about, and contact will follow.
+
+React Bits source and license information: [component provenance](src/components/react-bits/README.md) and [license](src/components/react-bits/LICENSE.md).

@@ -10,15 +10,16 @@ import { CreativeLabSection } from './sections/CreativeLabSection'
 import { AboutSection } from './sections/AboutSection'
 import { ContactSection } from './sections/ContactSection'
 import './styles/layout.css'
+import './styles/navigation.css'
 
 export default function App() {
-  const { preference, setPreference } = useTheme()
+  const { preference, setPreference, resolvedTheme } = useTheme()
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      <SiteHeader preference={preference} onThemeChange={setPreference} />
+      <SiteHeader preference={preference} onThemeChange={setPreference} theme={resolvedTheme} />
       <main id="main-content" tabIndex={-1}>
-        <HeroSection />
+        <HeroSection theme={resolvedTheme} />
         <SelectedWorkSection />
         <ExpertiseSection />
         <CreativeLabSection />

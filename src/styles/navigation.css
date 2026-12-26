@@ -1,0 +1,72 @@
+/* Stage 2C: fixed, joined floating Pill Nav with a separate theme control. */
+.floating-header {
+  position: fixed;
+  z-index: 30;
+  inset: 16px 0 auto;
+  pointer-events: none;
+}
+.floating-header__inner {
+  width: min(calc(100% - 32px), 660px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.floating-header__nav-slot {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: auto;
+}
+.portfolio-pill-nav {
+  font-family: var(--font-body);
+  font-weight: 550;
+}
+.portfolio-pill-nav .pill-nav__panel .pill-nav__menu {
+  max-height: max(100px, calc(100svh - 116px));
+  overflow-y: auto;
+}
+.floating-brand {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  color: var(--color-text);
+}
+.floating-theme {
+  position: relative;
+  flex: 0 0 auto;
+  pointer-events: auto;
+}
+.floating-theme select {
+  height: 54px;
+  min-width: 100px;
+  padding-inline: 14px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 550;
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.45);
+}
+.floating-theme select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.skip-link { z-index: 50; }
+.page-section { scroll-margin-top: 104px; }
+@media (max-width: 740px) {
+  .floating-header { top: 12px; }
+  .floating-header__inner {
+    width: calc(100% - 24px);
+    gap: 8px;
+  }
+  .floating-theme select { min-width: 90px; padding-inline: 10px 8px; }
+  .page-section { scroll-margin-top: 94px; }
+}
