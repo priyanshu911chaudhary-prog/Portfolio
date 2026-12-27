@@ -1,0 +1,187 @@
+/* Stage 3C: portfolio cards built on the audited Magic Bento component. */
+.selected-work .section-inner { gap: clamp(24px, 3vw, 44px); }
+.portfolio-bento .magic-bento__card {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.portfolio-bento .magic-bento__content {
+  padding: clamp(16px, 1.6vw, 24px);
+}
+.work-card {
+  --work-art-accent: 93, 159, 255;
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: minmax(116px, 1fr) auto auto auto;
+  gap: 10px;
+}
+.work-card--prism { --work-art-accent: 169, 155, 252; }
+.work-card--fit-pro { --work-art-accent: 134, 226, 164; }
+:root[data-theme='light'] .work-card--archon { --work-art-accent: 33, 93, 193; }
+:root[data-theme='light'] .work-card--prism { --work-art-accent: 112, 83, 181; }
+:root[data-theme='light'] .work-card--fit-pro { --work-art-accent: 25, 112, 68; }
+.work-card__art {
+  --mb-accent-rgb: var(--work-art-accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  padding: 12px 14px 8px;
+  background: radial-gradient(ellipse at 50% 90%, rgba(var(--work-art-accent), .12), transparent 75%), var(--color-bg);
+}
+.work-card__art .magic-bento__visual { width: 100%; }
+.work-card__art-label {
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--color-muted);
+  text-align: right;
+  pointer-events: none;
+}
+.work-card__image {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.work-card--archon .magic-bento__hub {
+  width: 88%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+.work-card--archon .magic-bento__hub-node { --size: clamp(34px, 4vw, 60px); }
+.work-card--archon .magic-bento__hub-node svg { width: 45%; height: 45%; }
+.work-card--prism .magic-bento__flow { gap: 3px; flex: 1; }
+.work-card--prism .magic-bento__flow-trigger { padding: 3px 8px; gap: 6px; }
+.work-card--prism .magic-bento__flow-glyph { width: 22px; height: 22px; }
+.work-card--prism .magic-bento__steps {
+  min-height: 0;
+  padding-block: 3px;
+  gap: 3px;
+}
+.work-card--prism .magic-bento__step { min-height: 16px; padding-block: 0; font-size: 11px; }
+.work-card--prism .magic-bento__step-time { display: none; }
+.work-card--fit-pro .magic-bento__figure-value { font-size: clamp(14px, 1.3vw, 20px); }
+.work-card--fit-pro .magic-bento__figure-note { font-size: 10px; }
+.work-card__summary { display: grid; gap: 3px; }
+.work-card__category {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.work-card__summary h3 {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.05vw, 2rem);
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+}
+.work-card--archon .work-card__summary h3 { font-size: clamp(1.75rem, 3vw, 3.2rem); }
+.work-card__description {
+  color: var(--color-muted);
+  font-size: clamp(.82rem, 1vw, .96rem);
+  line-height: 1.48;
+  max-width: 64ch;
+}
+.work-card__technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work-card__technologies li {
+  color: var(--color-text);
+  font-size: .69rem;
+  line-height: 1.2;
+  padding: 5px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.work-card__links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.work-card__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 650;
+}
+.work-card__links a:hover { text-decoration: underline; }
+.work-card__links a:focus-visible { outline-offset: 2px; border-radius: 4px; }
+.work-card__links .work-card__live { color: var(--color-accent); }
+@media (min-width: 1080px) {
+  .work-card--archon {
+    grid-template-rows: minmax(180px, 1fr) auto auto auto;
+    gap: 16px;
+  }
+  .work-card--archon .work-card__description { font-size: clamp(.96rem, 1.25vw, 1.12rem); }
+  .work-card--archon .work-card__technologies li { font-size: .77rem; }
+}
+@media (max-width: 759px) {
+  .portfolio-bento .magic-bento__cell { min-height: 366px; }
+  .work-card { grid-template-rows: minmax(126px, 1fr) auto auto auto; }
+  .work-card__links a { min-height: 44px; }
+  .work-card--archon .magic-bento__hub-node { --size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-bento .magic-bento__cell { opacity: 1; transform: none; transition: none; }
+}
+
+/* Stage 3D: refine contrast and typography without changing the Bento grid. */
+.selected-work .work-heading-float {
+  margin: 0;
+  overflow: hidden;
+}
+.selected-work .work-heading-float .scroll-float-text {
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+}
+.selected-work .work-electric {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* The renderer deliberately draws outside its bounds into a padded canvas.
+   The global responsive-media max-width must not compress that canvas. */
+.selected-work .work-electric .electric-border__canvas {
+  max-width: none;
+  max-height: none;
+}
+.work-card:not(.work-card--archon) .work-card__description {
+  font-size: clamp(.855rem, 1.05vw, .98rem);
+  line-height: 1.43;
+}
+.work-card:not(.work-card--archon) .work-card__category {
+  font-size: .76rem;
+}
+.work-card:not(.work-card--archon) .work-card__technologies li {
+  font-size: .72rem;
+}
+:root[data-theme='light'] .portfolio-bento .magic-bento__rim {
+  box-shadow: inset 0 0 0 1px #b8bcc4, inset 0 1px 0 #fff;
+}
+:root[data-theme='light'] .work-card__art {
+  border-color: #bfc3c9;
+  background: radial-gradient(ellipse at 50% 90%, rgba(var(--work-art-accent), .17), transparent 78%), var(--color-bg);
+}
+:root[data-theme='light'] .work-card__technologies li {
+  border-color: #c6c8cc;
+}
+@media (prefers-reduced-motion: reduce) {
+  .selected-work .work-electric { display: none; }
+}

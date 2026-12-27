@@ -4,10 +4,11 @@ type SectionProps = {
   id: string
   title: string
   children: ReactNode
+  heading?: ReactNode
   className?: string
 }
 
-export function Section({ id, title, children, className = '' }: SectionProps) {
+export function Section({ id, title, children, heading, className = '' }: SectionProps) {
   const headingId = id + '-heading'
   return (
     <section
@@ -16,7 +17,7 @@ export function Section({ id, title, children, className = '' }: SectionProps) {
       aria-labelledby={headingId}
     >
       <div className="page-container section-inner">
-        <h2 id={headingId} className="section-heading">{title}</h2>
+        {heading ?? <h2 id={headingId} className="section-heading">{title}</h2>}
         {children}
       </div>
     </section>

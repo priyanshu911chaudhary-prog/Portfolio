@@ -20,11 +20,53 @@ export const navigation = [
   { id: 'contact', label: 'Contact' },
 ] as const
 
-export const featuredProjects = [
-  { name: 'Archon', description: 'Code intelligence and dependency analysis.' },
-  { name: 'PRism', description: 'Revision-aware AI code review.' },
-  { name: 'fit-PRO', description: 'Fitness journaling and AI coaching.' },
-] as const
+export type FeaturedProject = {
+  id: 'archon' | 'prism' | 'fit-pro'
+  name: string
+  category: string
+  description: string
+  technologies: readonly string[]
+  repositoryUrl: string
+  liveUrl: string | null
+  artwork: 'integration' | 'automation' | 'dashboard'
+  image: { src: string; alt: string } | null
+}
+
+export const featuredProjects: readonly FeaturedProject[] = [
+  {
+    id: 'archon',
+    name: 'Archon',
+    category: 'Developer tooling / Static analysis',
+    description: 'Explore JavaScript and TypeScript codebases through interactive dependency graphs and analyze potential downstream impact before making changes.',
+    technologies: ['Next.js', 'Fastify', 'PostgreSQL', 'ts-morph', 'Gemini'],
+    repositoryUrl: 'https://github.com/priyanshu911chaudhary-prog/Archon-Code-Intelligence-Engine',
+    liveUrl: null,
+    artwork: 'integration',
+    image: null,
+  },
+  {
+    id: 'prism',
+    name: 'PRism',
+    category: 'Developer tooling / Generative AI',
+    description: 'Evidence-based GitHub pull request reviews with private pre-review, finding follow-up across revisions, and durable background jobs.',
+    technologies: ['Next.js', 'PostgreSQL', 'RabbitMQ', 'Gemini', 'LangGraph'],
+    repositoryUrl: 'https://github.com/priyanshu911chaudhary-prog/PRism-Code-Review-Platform',
+    liveUrl: null,
+    artwork: 'automation',
+    image: null,
+  },
+  {
+    id: 'fit-pro',
+    name: 'fit-PRO',
+    category: 'Full-stack application / Generative AI',
+    description: 'Track workouts, nutrition and hydration, review weekly progress, and receive AI coaching grounded in personal activity logs.',
+    technologies: ['Next.js', 'MongoDB', 'Redis', 'Gemini', 'LangGraph'],
+    repositoryUrl: 'https://github.com/priyanshu911chaudhary-prog/Fit-PRO-AI-Powered-Fitness-Personal-Analytics-Platform',
+    liveUrl: 'https://fit-pro.live/',
+    artwork: 'dashboard',
+    image: null,
+  },
+]
 
 export const capabilities = [
   { name: 'Full-Stack Engineering', description: 'End-to-end web applications.' },

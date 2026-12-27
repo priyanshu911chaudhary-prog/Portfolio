@@ -20,7 +20,7 @@ export default function App() {
       <SiteHeader preference={preference} onThemeChange={setPreference} theme={resolvedTheme} />
       <main id="main-content" tabIndex={-1}>
         <HeroSection theme={resolvedTheme} />
-        <SelectedWorkSection />
+        <SelectedWorkSection theme={resolvedTheme} />
         <ExpertiseSection />
         <CreativeLabSection />
         <AboutSection />
