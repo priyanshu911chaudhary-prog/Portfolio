@@ -235,12 +235,13 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
         add(
           {
             opacity: 0,
+            y: 0,
             yPercent: 120 * reach * sign,
             scaleY: stretch,
             scaleX: squeeze,
             transformOrigin: sign > 0 ? '50% 0%' : '50% 100%'
           },
-          { ease, opacity: 1, yPercent: 0, scaleY: 1, scaleX: 1 }
+          { ease, opacity: 1, y: 0, yPercent: 0, scaleY: 1, scaleX: 1 }
         );
       }
 

@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type ComponentType } from 'react'
+import type { RotatingTextProps } from '../components/react-bits/RotatingText/RotatingText'
 import type { ResolvedTheme } from '../hooks/useTheme'
 import { profile } from '../content/site'
 import ParticleText from '../components/react-bits/ParticleText/ParticleText'
-import RotatingText from '../components/react-bits/RotatingText/RotatingText'
 import StarBorder from '../components/react-bits/StarBorder/StarBorder'
 import Particles from '../components/react-bits/Particles/Particles'
 import '../styles/hero.css'
 
 const HERO_MOTION = '(min-width: 760px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
 const roles = ['Full-Stack Engineering', 'Generative AI', 'Creative Development']
+const RotatingText = lazy<ComponentType<RotatingTextProps>>(() => import('../components/react-bits/RotatingText/RotatingText')
+  .catch(() => ({ default: () => <>{roles[0]}</> })))
 const displayFont = '"Space Grotesk Variable", Arial, sans-serif'
 const nameFontSize = 'clamp(3.25rem, 10vw, 9rem)'
 
@@ -170,22 +172,24 @@ export function HeroSection({ theme }: HeroSectionProps) {
           <span className="hero-sr-only">Full-Stack Engineering, Generative AI and Creative Development</span>
           <span className="hero-role-visual" aria-hidden="true">
             {enhanced ? (
-              <RotatingText
-                texts={roles}
-                effect="slide"
-                direction="up"
-                rotationInterval={3400}
-                animatePresenceMode="sync"
-                initial={{ y: '22%', opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: '-22%', opacity: 0 }}
-                transition={{ type: 'tween', duration: 0.36, ease: 'easeInOut' }}
-                staggerDuration={0}
-                splitBy="words"
-                pauseOnHover
-                auto={active}
-                mainClassName="hero-rotating-text"
-              />
+              <Suspense fallback={roles[0]}>
+                <RotatingText
+                  texts={roles}
+                  effect="slide"
+                  direction="up"
+                  rotationInterval={3400}
+                  animatePresenceMode="sync"
+                  initial={{ y: '22%', opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: '-22%', opacity: 0 }}
+                  transition={{ type: 'tween', duration: 0.36, ease: 'easeInOut' }}
+                  staggerDuration={0}
+                  splitBy="words"
+                  pauseOnHover
+                  auto={active}
+                  mainClassName="hero-rotating-text"
+                />
+              </Suspense>
             ) : profile.role}
           </span>
         </p>

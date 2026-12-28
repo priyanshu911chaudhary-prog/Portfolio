@@ -8,7 +8,8 @@ export const profile = {
   degree: 'B.Tech \u2014 Computer Science & Engineering',
   universityLocation: 'Greater Noida, India',
   expectedGraduation: 2028,
-  email: null as string | null,
+  email: 'priyanshu911chaudhary@gmail.com',
+  linkedInUrl: 'https://www.linkedin.com/in/priyanshu-94678a30b/',
 } as const
 
 export const navigation = [
@@ -69,21 +70,40 @@ export const featuredProjects: readonly FeaturedProject[] = [
 ]
 
 export const capabilities = [
-  { name: 'Full-Stack Engineering', description: 'End-to-end web applications.' },
-  { name: 'Backend & Infrastructure', description: 'Reliable systems and developer tools.' },
-  { name: 'Generative AI', description: 'Practical AI-powered product capabilities.' },
-  { name: 'Creative Development', description: 'Interactive graphics and motion.' },
+  {
+    name: 'Full-Stack Engineering',
+    description: 'I connect the interface to the data behind it. In Archon, you can trace a code change through an interactive map of dependencies.',
+  },
+  {
+    name: 'Backend & Infrastructure',
+    description: 'I move long-running work into background jobs. PRism queues pull request reviews and tracks findings across revisions.',
+  },
+  {
+    name: 'Generative AI',
+    description: 'I give models context from the product. In fit-PRO, coaching draws on the workouts, meals and hydration you log.',
+  },
+  {
+    name: 'Creative Development',
+    description: 'I use motion to guide attention, from 3D product scenes in Fizzi to editorial page transitions in Net-Craft Studio.',
+  },
+] as const
+
+export const technologyTracks = [
+  ['TypeScript', 'React', 'Next.js', 'JavaScript', 'GSAP', 'Motion', 'Vite'],
+  ['Fastify', 'PostgreSQL', 'MongoDB', 'Redis', 'RabbitMQ', 'Gemini', 'LangGraph'],
 ] as const
 
 export const creativeProjects = [
   {
     name: 'Fizzi',
-    description: 'Immersive 3D product storytelling.',
+    description: 'Scroll through five soda flavors in a rotating 3D scene.',
+    preview: '/lab/fizzi.jpg',
     url: 'https://fizziii.netlify.app/',
   },
   {
     name: 'Net-Craft Studio',
-    description: 'Motion-driven editorial web studio concept.',
+    description: 'A studio concept pairing editorial type with motion.',
+    preview: '/lab/net-craft.jpg',
     url: 'https://net-craftt.netlify.app/',
   },
 ] as const
