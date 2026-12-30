@@ -1,0 +1,152 @@
+.hero-email, .hero-socials {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  position: relative;
+}
+.hero-email {
+  grid-area: email;
+  gap: 12px;
+  anchor-name: --hero-email;
+}
+.email-options {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(290px, 100% - 2 * var(--page-gutter));
+  max-height: calc(100dvh - 32px);
+  padding: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: 0 12px 44px #02081733;
+  text-align: left;
+}
+@supports (position-area: top) {
+  .email-options {
+    position-anchor: --hero-email;
+    width: min(290px, 100% - var(--page-gutter));
+    inset: auto;
+    position-area: top span-left;
+    position-try-fallbacks: flip-block;
+    margin: 12px 0;
+  }
+  @media (max-width: 740px) {
+    .email-options { position-area: top span-right; }
+  }
+}
+.email-options p {
+  user-select: all;
+  overflow-wrap: anywhere;
+  font-size: clamp(.75rem, 4vw, var(--font-caption));
+  padding: 10px 10px 14px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+.email-options a {
+  display: flex;
+  gap: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 10px;
+  border-radius: 10px;
+  font-size: .925rem;
+  font-weight: 500;
+}
+.email-options a span { margin-left: auto; color: var(--color-accent); }
+.email-options a:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+.hero-address {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: max-content;
+  max-width: 90vw;
+  font-size: var(--font-caption);
+  color: var(--color-text);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.hero-copy {
+  display: grid;
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  line-height: 0;
+}
+.hero-copy .call-chip {
+  width: 48px;
+  padding: 4px;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+.hero-copy .call-chip__slot { background: transparent; }
+.hero-copy:hover .call-chip { box-shadow: inset 0 0 0 1px var(--color-accent); }
+.hero-copy:active .call-chip { transform: scale(.97); }
+.hero-email :focus-visible,
+.hero-socials .sling-button__pad:focus-visible { outline: 2px solid var(--color-accent); }
+.hero-socials {
+  grid-area: name;
+  flex-direction: column;
+  gap: 24px;
+  margin-right: 6px;
+}
+.hero-socials > div { position: relative; display: grid; }
+.hero-pull-hint {
+  position: absolute;
+  width: max-content;
+  top: calc(100% + 16px);
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  color: var(--color-text);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity var(--motion-fast);
+}
+.hero-pull-hint svg {
+  color: var(--color-accent);
+  margin: 0 14px 4px 0;
+}
+.hero-socials:has([data-held]) .hero-pull-hint { opacity: 0; }
+.hero-action-label {
+  position: absolute;
+  padding: 4px 9px;
+  border-radius: 7px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font-size: .78rem;
+  white-space: nowrap;
+  line-height: 1.45;
+  opacity: 0;
+  transition: opacity var(--motion-fast);
+  pointer-events: none;
+}
+.hero-copy .hero-action-label { bottom: calc(100% + 8px); right: 0; }
+.hero-socials .hero-action-label { right: calc(100% + 14px); align-self: center; }
+.hero-socials > div:is(:hover, :focus-within) .hero-action-label,
+.hero-copy:is(:hover, :focus-visible) .hero-action-label { opacity: 1; }
+.hero-socials .sling-button__fx { max-width: none; }
+
+@media (max-width: 740px) {
+  .hero-socials { grid-area: status; flex-direction: row; gap: 18px; }
+  .hero-pull-hint { top: calc(100% + 10px); font-size: .72rem; }
+  .hero-pull-hint svg { width: 20px; height: 20px; }
+  .hero-socials:has(.sling-button:is(:hover, :focus-within)) .hero-pull-hint { opacity: 0; }
+  .hero-socials .hero-action-label {
+    top: calc(100% + 10px);
+    right: -6px;
+  }
+  .hero-email { justify-self: start; }
+  .hero-address { left: 0; }
+}

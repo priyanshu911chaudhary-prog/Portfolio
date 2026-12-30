@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="field" r=".69">
+      <stop stop-color="#226dea"/><stop offset=".46" stop-color="#0b3593"/><stop offset="1" stop-color="#030c26"/>
+    </radialGradient>
+    <linearGradient id="side">
+      <stop stop-color="#2767ff"/><stop offset=".08" stop-color="#0b339c"/><stop offset=".48" stop-color="#1f73ff"/>
+      <stop offset=".5" stop-color="#86ddff"/><stop offset=".52" stop-color="#135df4"/><stop offset=".92" stop-color="#001d87"/><stop offset="1" stop-color="#428fff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".26" y2="1">
+      <stop stop-color="#021752"/><stop offset=".58" stop-color="#0642ce"/><stop offset="1" stop-color="#399dff"/>
+    </linearGradient>
+    <pattern id="grid" width="160" height="88" patternUnits="userSpaceOnUse">
+      <path d="M0 0 160 88M0 88 160 0" stroke="#7ab9ff" stroke-width="1.5" opacity=".24"/>
+      <circle cx="80" cy="44" r="2" fill="#97dfff" opacity=".45"/>
+    </pattern>
+    <filter id="halo" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <g id="tile" stroke-linejoin="round" fill="none">
+      <path d="M-211 0V26Q-211 34-197 42L-17 140Q0 149 17 140L197 42Q211 34 211 26V0" fill="url(#side)" stroke="#6aafff" stroke-width="2"/>
+      <path d="M-201-12-21-110Q0-121 21-110L201-12Q222 0 201 12L21 110Q0 121-21 110L-201 12Q-222 0-201-12Z" fill="url(#glass)" stroke="#a5eeff" stroke-width="3"/>
+      <path d="M-203 11-19 111Q0 122 19 111L203 11" stroke="#6cfaff" stroke-width="10" filter="url(#halo)"/>
+      <path d="M-203 11-19 111Q0 122 19 111L203 11" stroke="white" stroke-width="2.5"/>
+    </g>
+    <g id="node">
+      <use href="#tile" transform="scale(.25 .25)"/>
+      <ellipse rx="10" ry="6" fill="#fff"/>
+    </g>
+    <g id="circuit">
+      <path d="M-55 24 220 175 220 264 450 390H600M-50 114 124 210V299L383 441H485L600 378M-20 507 256 355M-12 590 225 460H340L535 353M54 689 304 552H418L600 452M356-25V76L513 162V303M10-12 352 176H427L600 271M563-20V209M-40 335 95 409"/>
+    </g>
+    <g id="network">
+      <use href="#circuit"/><use href="#circuit" transform="translate(1200) scale(-1 1)"/>
+    </g>
+    <g id="dots">
+      <use href="#node" x="220" y="163"/><use href="#node" x="124" y="287"/>
+      <use href="#node" x="340" y="448"/><use href="#node" x="418" y="540"/>
+      <use href="#node" x="356" y="64"/><use href="#node" x="95" y="398"/>
+      <circle cx="435" cy="119" r="6"/><circle cx="279" cy="297" r="6"/>
+      <circle cx="200" cy="474" r="6"/><circle cx="181" cy="619" r="6"/>
+      <circle cx="66" cy="178" r="5"/><circle cx="563" cy="96" r="5"/>
+    </g>
+    <radialGradient id="shade" r=".68"><stop offset=".44" stop-color="#030922" stop-opacity="0"/><stop offset="1" stop-color="#030922" stop-opacity=".77"/></radialGradient>
+  </defs>
+  <path fill="url(#field)" d="M0 0H1200V675H0z"/>
+  <path fill="url(#grid)" d="M0 0H1200V675H0z"/>
+  <use href="#network" stroke="#1ca6ff" stroke-width="10" filter="url(#halo)"/>
+  <use href="#network" stroke="#65baff" stroke-width="2.5"/>
+  <use href="#network" stroke="#fff" stroke-width="3.5" stroke-dasharray="55 207"/>
+  <g fill="#eefaff"><use href="#dots"/><use href="#dots" transform="translate(1200) scale(-1 1)"/></g>
+  <path fill="url(#shade)" d="M0 0H1200V675H0z"/>
+  <g transform="translate(600 250)">
+    <use href="#tile" y="160"/>
+    <use href="#tile" y="80"/>
+    <use href="#tile"/>
+    <g transform="matrix(1 .55 -1 .55 0 0)" stroke="white" stroke-width="10" stroke-linecap="round">
+      <path d="M-44-26V29M-44 19C-44-23 44 25 44-26"/>
+      <circle cx="-44" cy="-44" r="16"/><circle cx="44" cy="-44" r="16"/><circle cx="-44" cy="45" r="16"/>
+    </g>
+  </g>
+</svg>

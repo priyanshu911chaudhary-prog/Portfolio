@@ -1,0 +1,466 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Inter Variable', sans-serif;
+}
+main {
+  color: var(--ink);
+  background: var(--bg);
+  --rule: color-mix(in srgb, var(--ink) 26%, transparent);
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Fraunces Variable', Georgia, serif;
+}
+.dark {
+  color-scheme: dark;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+p {
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+button,
+a,
+input,
+summary {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+}
+a {
+  text-underline-offset: 0.24em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+svg,
+img {
+  display: block;
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.micro {
+  font: 400 clamp(11px, 1vw, 14px) / 1.4 var(--mono);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.red,
+.field,
+.circuit,
+.soft,
+.film {
+  max-width: 1720px;
+  margin: auto;
+}
+.red {
+  padding: 2.5% 5% 4%;
+}
+.red-top,
+.folio,
+.caption,
+.signal,
+.terminal-end,
+.playhead,
+.film-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.red-top {
+  border-bottom: 2px solid;
+  padding-bottom: 18px;
+}
+.red-top b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+}
+.red-top i {
+  height: 19px;
+  background: var(--accent);
+  transform: skew(-18deg);
+  width: 8px;
+  box-shadow: 11px 0 var(--accent);
+  margin-right: 12px;
+}
+.red-grid {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  padding: 4% 0 3%;
+}
+.red h1 {
+  font-size: min(9.2vw, 155px);
+  line-height: 0.92;
+  letter-spacing: -0.07em;
+  font-weight: 680;
+  margin-left: -0.06em;
+}
+.red h1 span,
+.red-work button[aria-pressed='true'] sup {
+  color: var(--accent);
+}
+.light .red-work button[aria-pressed='true'] sup {
+  color: #b82b12;
+}
+.red-grid p {
+  font-size: clamp(17px, 1.62vw, 26px);
+  max-width: 36ch;
+  letter-spacing: -0.032em;
+  line-height: 1.4;
+  margin: 6% 0 4%;
+}
+.rule-link {
+  font-weight: 580;
+  font-size: 15px;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+.exhibit {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+  position: relative;
+}
+.exhibit > span:first-child {
+  width: 88%;
+  justify-self: center;
+}
+.exhibit .micro {
+  color: var(--muted);
+  padding: 8px 0;
+}
+.sculpture {
+  width: 100%;
+  animation: spin-in 0.8s cubic-bezier(0.18, 0.85, 0.23, 1);
+}
+@keyframes spin-in {
+  from {
+    transform: rotate(-24deg) scale(0.87);
+    opacity: 0.35;
+  }
+}
+.red-work {
+  border-top: 2px solid;
+  padding-top: 24px;
+  display: grid;
+  grid-template-columns: 16% 42% 1fr;
+  gap: 1%;
+}
+.red-work button {
+  display: block;
+  font-size: clamp(24px, 2.9vw, 54px);
+  letter-spacing: -0.06em;
+  font-weight: 580;
+  color: var(--muted);
+  transition: transform 0.28s;
+}
+.red-work button[aria-pressed='true'],
+.red-work button:hover {
+  color: var(--ink);
+  transform: translateX(8px);
+}
+.red-work sup {
+  font: 12px var(--mono);
+  margin-right: 18px;
+  letter-spacing: 0;
+}
+.red-work p {
+  font-size: clamp(15px, 1.29vw, 20px);
+  margin-bottom: 8px;
+}
+.red-work div:last-child {
+  animation: enter 0.4s ease-out;
+}
+@keyframes enter {
+  from {
+    opacity: 0.55;
+    transform: translateY(7px);
+  }
+}
+.field {
+  padding: 2.5% 7% 5%;
+  font-family: var(--serif);
+}
+.folio {
+  border-block: 1px solid;
+  padding: 8px 0;
+  letter-spacing: 0.13em;
+}
+.folio span:nth-child(2) {
+  color: var(--accent);
+  font: 30px/1 Georgia;
+}
+.field h1 {
+  font-size: min(7.8vw, 130px);
+  letter-spacing: -0.065em;
+  line-height: 1.02;
+  text-align: center;
+  font-weight: 390;
+  margin: 5% 0 1.2%;
+}
+.field em {
+  font-weight: 350;
+}
+.subtitle {
+  text-align: center;
+  justify-content: center;
+  font: italic 380 clamp(17px, 1.85vw, 28px) / 1.4 var(--serif);
+  color: var(--accent);
+}
+.land {
+  margin-top: 1%;
+}
+.land svg {
+  width: 100%;
+  height: min(21vw, 360px);
+}
+.caption {
+  padding: 3px 0;
+  border-top: 1px solid;
+  font-style: italic;
+  font-size: 15px;
+}
+.caption label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.caption input {
+  height: 40px;
+  width: 100px;
+  accent-color: var(--accent);
+}
+.journal {
+  display: grid;
+  grid-template-columns: 34% 55%;
+  gap: 11%;
+  margin-top: 3%;
+}
+.journal h2 {
+  font: 390 clamp(28px, 3.4vw, 60px) / 1.15 var(--serif);
+  letter-spacing: -0.045em;
+}
+.journal p {
+  font:
+    clamp(15px, 1.2vw, 20px) / 1.65 'Inter Variable',
+    sans-serif;
+  color: var(--muted);
+  margin: 14px 0;
+}
+details {
+  border-top: 1px solid var(--rule);
+  padding: 8px 0;
+}
+details:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 48px;
+  font-size: clamp(26px, 2.5vw, 46px);
+  letter-spacing: -0.045em;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary small {
+  color: var(--accent);
+  font: 13px var(--mono);
+}
+summary::after {
+  content: '+';
+  margin-left: auto;
+  font: 25px var(--serif);
+  color: var(--accent);
+}
+details[open] summary::after {
+  content: '−';
+}
+details[open] p {
+  animation: enter 0.38s ease;
+}
+details a {
+  color: var(--accent);
+  display: inline-block;
+  margin-bottom: 14px;
+}
+.circuit {
+  font: 14px var(--mono);
+  padding: 2% 4% 4%;
+  --panel: color-mix(in srgb, var(--bg), var(--ink) 4%);
+}
+.signal {
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 16px;
+}
+.signal span:first-child {
+  color: var(--accent);
+  font-size: 30px;
+}
+.signal span:last-child {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 12px;
+  text-align: right;
+}
+.console-title {
+  display: flex;
+  gap: 6%;
+  align-items: end;
+  justify-content: space-between;
+  padding: 3.2% 0;
+}
+.console-title h1 {
+  font:
+    570 clamp(58px, 6.6vw, 120px) / 0.96 'Space Grotesk Variable',
+    sans-serif;
+  letter-spacing: -0.07em;
+}
+.console-title span,
+.inspect b,
+.inspect a,
+.terminal-end a {
+  color: var(--accent);
+}
+.console-title p {
+  max-width: 38ch;
+  font-size: clamp(14px, 1.28vw, 21px);
+  color: var(--muted);
+}
+.console {
+  display: grid;
+  grid-template-columns: 19% 50% 31%;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+}
+.rail h2,
+.plot .micro {
+  color: var(--muted);
+  padding: 20px;
+}
+.rail button {
+  width: 100%;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  font-size: 17px;
+  text-align: left;
+}
+.rail small {
+  font-size: 12px;
+}
+.rail button:hover,
+.plot button:hover {
+  color: var(--accent);
+}
+.rail button[aria-pressed='true'],
+.plot button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--bg);
+}
+.plot {
+  position: relative;
+  background:
+    radial-gradient(var(--rule) 0.7px, transparent 1px) center / 16px 16px,
+    var(--bg);
+  border-inline: 1px solid var(--rule);
+  min-height: 380px;
+}
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--muted);
+  stroke-width: 0.28;
+}
+.plot path.current {
+  stroke: var(--accent);
+  stroke-width: 0.55;
+  stroke-dasharray: 2 1;
+  animation: flow 1s ease-out;
+}
+@keyframes flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+.plot button,
+.plot strong {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  padding: 10px 14px;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.plot strong {
+  top: 50%;
+  left: 50%;
+  padding: 18px;
+  font-size: 18px;
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+.inspect {
+  padding: clamp(18px, 2.1vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+.inspect h2 {
+  font:
+    550 36px 'Space Grotesk Variable',
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.inspect p {
+  font:
+    16px/1.55 'Inter Variable',
+    sans-serif;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.inspect > div:last-child {
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+.inspect > div:last-child p {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+.terminal-end {
+  padding-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.terminal-end a {
+  white-space: nowrap;
+}

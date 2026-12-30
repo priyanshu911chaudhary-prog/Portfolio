@@ -55,7 +55,7 @@ export interface RotatingTextProps
     React.ComponentPropsWithoutRef<typeof motion.span>,
     'children' | 'transition' | 'initial' | 'animate' | 'exit'
   > {
-  texts: string[];
+  texts: readonly string[];
   transition?: Transition;
   initial?: boolean | Target | VariantLabels;
   animate?: boolean | VariantLabels | TargetAndTransition;
@@ -143,7 +143,7 @@ const readableText = (color: string): string | undefined => {
     const c = Math.min(Math.max(channel / 255, 0), 1);
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? '#0b0b0c' : '#ffffff';
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.183 ? '#0b0b0c' : '#ffffff';
 };
 
 const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>((props, ref) => {

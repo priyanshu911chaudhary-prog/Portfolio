@@ -1,7 +1,5 @@
 export const profile = {
   firstName: 'Priyanshu',
-  lastName: 'Chaudhary',
-  role: 'Full-Stack Engineering \u00B7 Generative AI',
   availability: 'Open to internship opportunities',
   githubUrl: 'https://github.com/priyanshu911chaudhary-prog',
   university: 'Bennett University',
@@ -12,13 +10,19 @@ export const profile = {
   linkedInUrl: 'https://www.linkedin.com/in/priyanshu-94678a30b/',
 } as const
 
+export const builds = [
+  'full-stack web apps',
+  'AI code reviewers',
+  'interactive code maps',
+  '3D web experiences',
+] as const
+
 export const navigation = [
   { id: 'home', label: 'Home' },
   { id: 'work', label: 'Work' },
+  { id: 'build', label: 'Build' },
   { id: 'expertise', label: 'Expertise' },
   { id: 'lab', label: 'Lab' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
 ] as const
 
 export type FeaturedProject = {
@@ -29,87 +33,87 @@ export type FeaturedProject = {
   technologies: readonly string[]
   repositoryUrl: string
   liveUrl: string | null
-  artwork: 'integration' | 'automation' | 'dashboard'
-  image: { src: string; alt: string } | null
+  reel?: string
 }
+
+// Vite only emits the reels that have actually been supplied.
+const reels = import.meta.glob<string>('../assets/reels/*.mp4', {
+  eager: true, query: '?url', import: 'default',
+})
 
 export const featuredProjects: readonly FeaturedProject[] = [
   {
-    id: 'archon',
-    name: 'Archon',
-    category: 'Developer tooling / Static analysis',
-    description: 'Explore JavaScript and TypeScript codebases through interactive dependency graphs and analyze potential downstream impact before making changes.',
-    technologies: ['Next.js', 'Fastify', 'PostgreSQL', 'ts-morph', 'Gemini'],
-    repositoryUrl: 'https://github.com/priyanshu911chaudhary-prog/Archon-Code-Intelligence-Engine',
-    liveUrl: null,
-    artwork: 'integration',
-    image: null,
-  },
-  {
     id: 'prism',
     name: 'PRism',
-    category: 'Developer tooling / Generative AI',
-    description: 'Evidence-based GitHub pull request reviews with private pre-review, finding follow-up across revisions, and durable background jobs.',
-    technologies: ['Next.js', 'PostgreSQL', 'RabbitMQ', 'Gemini', 'LangGraph'],
+    category: 'AI pull request review',
+    description: 'Review a GitHub pull request privately or publish feedback directly on GitHub. Compare findings across pushes to see what changed.',
+    technologies: ['Next.js', 'PostgreSQL', 'RabbitMQ', 'Pinecone', 'Gemini', 'LangGraph'],
     repositoryUrl: 'https://github.com/priyanshu911chaudhary-prog/PRism-Code-Review-Platform',
     liveUrl: null,
-    artwork: 'automation',
-    image: null,
+    reel: reels['../assets/reels/prism.mp4'],
+  },
+  {
+    id: 'archon',
+    name: 'Archon',
+    category: 'Codebase analysis',
+    description: 'Explore a JavaScript or TypeScript repository as an interactive map. Follow imports and function calls to see which files a change could affect.',
+    technologies: ['Next.js', 'Fastify', 'ts-morph', 'PostgreSQL', 'Redis', 'BullMQ'],
+    repositoryUrl: 'https://github.com/priyanshu911chaudhary-prog/Archon-Code-Intelligence-Engine',
+    liveUrl: null,
+    reel: reels['../assets/reels/archon.mp4'],
   },
   {
     id: 'fit-pro',
     name: 'fit-PRO',
-    category: 'Full-stack application / Generative AI',
-    description: 'Track workouts, nutrition and hydration, review weekly progress, and receive AI coaching grounded in personal activity logs.',
-    technologies: ['Next.js', 'MongoDB', 'Redis', 'Gemini', 'LangGraph'],
+    category: 'Fitness journal & AI coaching',
+    description: 'Log workouts, meals, and hydration, then compare your week with your goals. Ask an AI coach questions about your own training history.',
+    technologies: ['Next.js', 'MongoDB', 'Redis', 'BullMQ', 'LangGraph', 'Gemini'],
     repositoryUrl: 'https://github.com/priyanshu911chaudhary-prog/Fit-PRO-AI-Powered-Fitness-Personal-Analytics-Platform',
     liveUrl: 'https://fit-pro.live/',
-    artwork: 'dashboard',
-    image: null,
+    reel: reels['../assets/reels/fit-pro.mp4'],
   },
 ]
 
 export const capabilities = [
   {
-    name: 'Full-Stack Engineering',
-    description: 'I connect the interface to the data behind it. In Archon, you can trace a code change through an interactive map of dependencies.',
+    id: 'fullstack',
+    name: 'Full-stack development',
+    description: 'I build responsive web apps from the database to the browser. I design data models, write APIs, and turn complex records into dashboards people can explore.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'MongoDB', 'PostgreSQL'],
   },
   {
-    name: 'Backend & Infrastructure',
-    description: 'I move long-running work into background jobs. PRism queues pull request reviews and tracks findings across revisions.',
+    id: 'backend',
+    name: 'Backend and infrastructure',
+    description: 'I design APIs and run slow tasks in background workers. I use queues to coordinate jobs and Redis to cache data.',
+    technologies: ['Fastify', 'PostgreSQL', 'Redis', 'BullMQ', 'RabbitMQ'],
   },
   {
-    name: 'Generative AI',
-    description: 'I give models context from the product. In fit-PRO, coaching draws on the workouts, meals and hydration you log.',
+    id: 'ai',
+    name: 'Applied AI',
+    description: 'I build AI tools that search documents, read code, and call APIs. I connect each answer to the source material so people can check it.',
+    technologies: ['Gemini', 'LangGraph', 'Pinecone', 'MongoDB'],
   },
   {
-    name: 'Creative Development',
-    description: 'I use motion to guide attention, from 3D product scenes in Fizzi to editorial page transitions in Net-Craft Studio.',
+    id: 'frontend',
+    name: 'Creative development',
+    description: 'I build interactive 3D scenes and scroll-driven interfaces. I use motion to show how elements relate and give people control through scrolling and dragging.',
+    technologies: ['React', 'TypeScript', 'GSAP', 'Motion', 'Vite'],
   },
-] as const
-
-export const technologyTracks = [
-  ['TypeScript', 'React', 'Next.js', 'JavaScript', 'GSAP', 'Motion', 'Vite'],
-  ['Fastify', 'PostgreSQL', 'MongoDB', 'Redis', 'RabbitMQ', 'Gemini', 'LangGraph'],
 ] as const
 
 export const creativeProjects = [
   {
     name: 'Fizzi',
-    description: 'Scroll through five soda flavors in a rotating 3D scene.',
+    medium: '3D interaction',
+    description: 'Scroll to spin a soda can and explore five flavors.',
     preview: '/lab/fizzi.jpg',
     url: 'https://fizziii.netlify.app/',
   },
   {
     name: 'Net-Craft Studio',
-    description: 'A studio concept pairing editorial type with motion.',
+    medium: 'Kinetic typography',
+    description: 'A studio site where oversized type sets the pace of the scroll.',
     preview: '/lab/net-craft.jpg',
     url: 'https://net-craftt.netlify.app/',
   },
 ] as const
-
-export const achievement = {
-  event: 'BU-SIH 2026',
-  rank: 5,
-  teams: '591+',
-} as const

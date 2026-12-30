@@ -29,6 +29,8 @@
 }
 
 .star-border__light {
+  /* Allow the glow canvas to extend 48px beyond each side of the button. */
+  max-width: none;
   position: absolute;
   top: -48px;
   left: -48px;

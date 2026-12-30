@@ -1,60 +1,101 @@
 .site-footer {
-  border-top: 1px solid var(--color-border);
-  padding-top: clamp(40px, 5.6vw, 88px);
-  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse at 50% 105%, color-mix(in srgb, var(--color-accent) 15%, transparent), transparent 71%);
+  padding-bottom: max(22px, env(safe-area-inset-bottom));
+}
+.footer-horizon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 86%;
+  z-index: -1;
+  color: var(--color-accent);
+  mask-image: radial-gradient(ellipse 46% 36% at 50% 46%, transparent 45%, black);
 }
 .footer-inner { container-type: inline-size; }
-.footer-wordmark {
-  display: flex;
-  justify-content: space-between;
-  font: 650 9.3cqw/1 var(--font-display);
-  letter-spacing: -.04em;
-  text-transform: uppercase;
+.footer-contact {
+  display: grid;
+  justify-items: center;
+  gap: clamp(18px, 3cqw, 44px);
+  padding-block: clamp(66px, 8cqw, 112px) clamp(76px, 10cqw, 148px);
 }
-.footer-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: clamp(32px, 4vw, 64px);
-  padding-top: 20px;
-  border-top: 1px solid var(--color-border);
-  font-size: var(--font-caption);
-  color: var(--color-muted);
-}
-.footer-bottom a {
+.footer-invite {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  text-decoration: none;
+  gap: .26em;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: 650 13cqw/1.1 var(--font-display);
+  letter-spacing: -.08em;
   color: var(--color-text);
-  font-weight: 550;
-  border-radius: var(--radius-pill);
+  cursor: pointer;
 }
-.footer-bottom a span {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+.footer-invite .accent { color: var(--color-accent); }
+.footer-invite svg {
+  width: .74em;
   border-radius: 50%;
-  color: var(--color-accent);
-  border: 1px solid var(--color-border);
-  transition: background-color var(--motion-fast), color var(--motion-fast);
-}
-.footer-bottom a:is(:hover, :focus-visible) span {
-  border-color: var(--color-accent);
   background: var(--color-accent);
   color: var(--color-on-accent);
+  transition: transform .32s ease;
 }
-@container (max-width: 520px) {
-  .footer-wordmark {
-    flex-direction: column;
-    font-size: 21cqw;
-    line-height: .94;
-  }
-  .footer-bottom a { gap: 8px; }
+.footer-invite:is(:hover,:focus-visible) svg { transform: rotate(45deg) scale(1.06); }
+#footer-email { position-anchor: auto; position-area: none; inset: 0; margin: auto; }
+.footer-socials, .footer-bottom {
+  display: flex;
+  align-items: center;
+  gap: 28px;
 }
-@container (max-width: 312px) {
-  .footer-bottom p { max-width: 15ch; }
+.footer-socials {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: .925rem;
+}
+.footer-socials .star-border, .footer-resume {
+  padding: 0 18px;
+  min-height: 48px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.footer-socials .star-border svg:last-child {
+  color: var(--color-accent);
+  transition: transform var(--motion-normal);
+}
+.footer-socials .star-border:is(:hover,:focus-visible) svg:last-child { transform: translate(2px,-2px); }
+.footer-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.footer-resume:disabled { color: var(--color-muted); cursor: default; opacity: 1; }
+.footer-resume span { font-size: .75rem; font-weight: 450; }
+.footer-bottom {
+  justify-content: space-between;
+  border-top: 1px solid var(--color-border);
+  padding-top: 20px;
+  color: var(--color-muted);
+  font-size: .875rem;
+  gap: 8px;
+}
+.footer-bottom .star-border { padding: 12px 18px; }
+@container (max-width: 540px) {
+  .footer-socials { max-width: 320px; font-size: .875rem; gap: 10px; }
+  .footer-socials .star-border { padding-inline: 11px; gap: 6px; }
+  .footer-resume { min-height: 44px; }
+  .footer-invite { font-size: 17cqw; }
+  .footer-bottom { font-size: .79rem; }
+  .footer-bottom .star-border { padding-inline: 12px; }
+}
+@container (max-width: 280px) {
+  .footer-socials .star-border { padding-inline: 8px; }
+}
+@media (max-width: 640px) {
+  .footer-horizon { width: 124%; left: -12%; opacity: .72; }
 }

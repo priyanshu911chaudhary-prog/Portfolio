@@ -3,6 +3,9 @@
 Official free React Bits TypeScript + plain CSS registry source, installed as
 part of this portfolio application. See LICENSE.md for the upstream license.
 
+[Agent Relay](https://reactbits.dev/r/AgentRelay-TS-CSS.json) adds a configurable
+accessible group label for the project scenarios in Behind the build.
+
 Stage 2B snapshot:
 
 - ParticleText-TS-CSS: A5E0E5CE08435825B14498770EDCA11D1AAA21243374BB8B83D74F67EE98376A

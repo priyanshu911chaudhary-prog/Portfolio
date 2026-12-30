@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/space-grotesk'
 import { SiteHeader } from './components/layout/SiteHeader'
@@ -8,13 +9,28 @@ import { HeroSection } from './sections/HeroSection'
 import { SelectedWorkSection } from './sections/SelectedWorkSection'
 import { ExpertiseSection } from './sections/ExpertiseSection'
 import { CreativeLabSection } from './sections/CreativeLabSection'
-import { AboutSection } from './sections/AboutSection'
-import { ContactSection } from './sections/ContactSection'
+import { BehindBuildSection } from './sections/BehindBuildSection'
 import './styles/layout.css'
 import './styles/navigation.css'
 
 export default function App() {
-  const { preference, setPreference, resolvedTheme } = useTheme()
+  const { setPreference, resolvedTheme } = useTheme()
+  const main = useRef<HTMLElement>(null)
+
+  // Switching case studies or expanding the logo list shifts later scroll reveals.
+  useEffect(() => {
+    if (!main.current) return
+    let height = main.current.offsetHeight
+    const observer = new ResizeObserver(([entry]) => {
+      const next = Math.round(entry.contentRect.height)
+      if (height === next) return
+      height = next
+      ScrollTrigger.refresh(true)
+    })
+    observer.observe(main.current)
+    return () => observer.disconnect()
+  }, [])
+
   // The initial fragment can resolve before React mounts the section.
   useEffect(() => {
     const id = location.hash.slice(1)
@@ -30,16 +46,15 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      <SiteHeader preference={preference} onThemeChange={setPreference} theme={resolvedTheme} />
-      <main id="main-content" tabIndex={-1}>
+      <SiteHeader onThemeChange={setPreference} theme={resolvedTheme} />
+      <main ref={main} id="main-content" tabIndex={-1}>
         <HeroSection theme={resolvedTheme} />
         <SelectedWorkSection theme={resolvedTheme} />
-        <ExpertiseSection />
+        <BehindBuildSection theme={resolvedTheme} />
+        <ExpertiseSection theme={resolvedTheme} />
         <CreativeLabSection />
-        <AboutSection />
-        <ContactSection />
       </main>
-      <SiteFooter />
+      <SiteFooter theme={resolvedTheme} />
     </>
   )
 }

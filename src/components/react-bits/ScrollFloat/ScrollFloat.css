@@ -25,6 +25,15 @@
   display: inline-block;
 }
 
+/* A live motion-preference change can leave GSAP's starting styles inline. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-float :is(.scroll-float-char, .scroll-float-word, .scroll-float-text) {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
 .scroll-float-sr {
   position: absolute;
   width: 1px;

@@ -1,30 +1,68 @@
-/* Stage 2B: cinematic hero, independent of provisional header styling. */
 .cinematic-hero {
-  --hero-name-size: clamp(3.25rem, 10vw, 9rem);
-  --hero-line: clamp(82px, 12vw, 168px);
   --hero-dot: color-mix(in srgb, var(--color-accent) 27%, transparent);
   position: relative;
   isolation: isolate;
   display: grid;
-  align-items: center;
-  min-height: calc(100svh - 74px);
-  padding-block: clamp(44px, 8vh, 92px) clamp(72px, 10vh, 118px);
-  overflow: clip;
-  scroll-margin-top: 74px;
-  background: var(--color-bg);
+  min-height: 100svh;
+  padding-block: clamp(94px, 13svh, 158px) clamp(54px, 8svh, 100px);
+  overflow-x: clip;
+  scroll-margin-top: 0;
+  background:
+    radial-gradient(ellipse at 0% 52%, #11295080, transparent 47%),
+    radial-gradient(ellipse at 100% 53%, #0b336880, transparent 48%),
+    var(--color-bg);
+}
+
+/* Let the same contours trail into the space above the work heading. */
+.cinematic-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(120px, 26svh, 300px);
+  background: linear-gradient(transparent, var(--color-bg));
+  pointer-events: none;
+  z-index: -1;
+}
+
+:root[data-theme='light'] .cinematic-hero {
+  --color-border: #b2c9e9;
+  --hero-dot: #326be472;
+  background:
+    radial-gradient(ellipse at 50% 41%, #fff 4%, #ffffffed 22%, transparent 68%),
+    radial-gradient(ellipse at 95% 39%, #b3dfff 0%, transparent 57%),
+    radial-gradient(ellipse at 0% 55%, #bdd1ff 0%, transparent 61%),
+    linear-gradient(#e6f0ff, #eef6ff 80%, var(--color-bg));
+}
+
+:root[data-theme='light'] .hero-build :is(.text-rotate-highlight, .hero-build-static) {
+  box-shadow: 0 6px 20px -6px #1259d658, inset 0 1px #ffffff45;
+}
+
+:root[data-theme='light'] .hero-email .fold-send__surface {
+  box-shadow: 0 5px 16px -4px #194caa57, inset 0 1px #ffffff45;
 }
 
 .cinematic-hero__inner {
   z-index: 2;
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    ". ."
+    "status status"
+    "name name"
+    "build build"
+    ". ."
+    "bio email";
+  grid-template-rows: 1fr auto auto auto minmax(20px, 2fr) auto;
+  align-items: center;
   justify-items: center;
   text-align: center;
-  gap: clamp(12px, 2vw, 24px);
+  row-gap: clamp(8px, 1.5svh, 20px);
 }
 
 .hero-dot-fallback,
-.hero-particle-backdrop {
+.hero-terrain {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -43,42 +81,51 @@
     radial-gradient(circle at 81% 45%, var(--hero-dot) 0 0.9px, transparent 1.5px),
     radial-gradient(circle at 95% 72%, var(--hero-dot) 0 1px, transparent 1.5px);
 }
-.hero-particle-backdrop { z-index: 1; }
+.hero-terrain {
+  bottom: calc(-.8 * var(--section-space));
+  /* Separate masks avoid relying on multi-layer mask compositing in mobile browsers. */
+  mask-image: linear-gradient(#0003, #000 22% 63%, #0006 79%, #0002 91%, transparent);
+}
+.hero-terrain .topography-container {
+  mask-image: radial-gradient(ellipse 50% 51% at 50% 42%, #0001 32%, #0003 65%, #000 100%);
+}
+.hero-terrain .topography-canvas {
+  mask-image: radial-gradient(ellipse 54% 27% at 19% 81%, #0002 42%, #000 91%);
+}
+@media (orientation: portrait) {
+  .hero-terrain .topography-container {
+    mask-image: radial-gradient(ellipse 60% 36% at 50% 41%, #0001 40%, #0004 72%, #000 100%);
+  }
+}
 
-.hero-availability {
+.hero-status {
+  grid-area: status;
+  align-self: end;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: clamp(0.75rem, 1.2vw, 0.875rem);
+  gap: 11px;
+  color: var(--color-muted);
+  font-size: clamp(.85rem, 1.2vw, .975rem);
   font-weight: 500;
-  color: var(--color-success);
+  letter-spacing: -.01em;
 }
-
+.hero-status .availability-dot {
+  background: var(--color-success);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-success) 11%, transparent);
+}
 .hero-name-stage {
-  position: relative;
-  width: min(100%, 1100px);
-  min-width: 0;
-  height: calc(var(--hero-line) * 2);
-}
-.hero-name-static,
-.hero-particle-name {
+  grid-area: name;
+  width: min(100% - 150px, 1160px);
+  /* Leave room for both sling buttons and the pull hint on short screens. */
+  height: clamp(210px, min(30vw, 34svh), 302px);
   display: grid;
-  grid-template-rows: repeat(2, var(--hero-line));
-  width: 100%;
-  height: 100%;
   align-items: center;
-  justify-items: center;
 }
+.hero-tech { width: 100%; height: 100%; min-height: 0; }
 .hero-name-static {
-  font-family: var(--font-display);
-  font-size: var(--hero-name-size);
-  line-height: 1;
-  letter-spacing: -0.045em;
-  font-weight: 680;
+  font: 700 min(15vw, 13.5rem, 26svh)/1 var(--font-display);
+  letter-spacing: -.052em;
 }
-.hero-name-static > span { display: block; }
-.hero-name-static--hidden,
 .hero-sr-only {
   position: absolute;
   width: 1px;
@@ -90,140 +137,72 @@
   white-space: nowrap;
   border: 0;
 }
-.hero-particle-name .hero-particle-line {
-  grid-column: 1;
-  width: 100%;
-  min-height: 0;
-  height: var(--hero-line);
-  font-family: var(--font-display);
-}
-
-.hero-role {
+.hero-build {
+  grid-area: build;
+  --hero-blue: #2563eb;
   display: flex;
-  min-height: 1.8em;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: clamp(1rem, 2.1vw, 1.65rem);
-  line-height: 1.25;
+  gap: .32em;
+  font: 600 clamp(1rem, min(6vw, 5.85svh), 3.2rem)/1.2 var(--font-display);
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+.hero-build .text-rotate-highlight,
+.hero-build-static {
+  padding: .065em .4em;
+  border-radius: .2em;
+  background-color: var(--hero-blue);
+  color: #fff;
+}
+/* Share one line while the incoming and outgoing phrases slide past each other. */
+.hero-build .text-rotate-highlight-content {
+  display: grid;
+  place-items: center;
+}
+.hero-build .text-rotate-highlight-content > .text-rotate {
+  grid-area: 1 / 1;
+  flex-wrap: nowrap;
+}
+.hero-build-word { overflow: hidden; }
+.hero-intro {
+  grid-area: bio;
+  place-self: end start;
+  max-width: 40ch;
+  text-align: left;
+  font-size: clamp(.95rem, 1.45vw, 1.125rem);
+  line-height: 1.55;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+  color: color-mix(in srgb, var(--color-text) 35%, var(--color-muted));
+}
+.hero-intro strong {
+  white-space: nowrap;
   font-weight: 550;
   color: var(--color-text);
 }
-.hero-role-visual {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: min(100%, 19ch);
-  min-height: 1.5em;
-}
-.hero-rotating-text { justify-content: center; }
-.hero-intro {
-  max-width: 48ch;
-  font-size: clamp(0.94rem, 1.5vw, 1.08rem);
-  color: var(--color-muted);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 2vw, 26px);
-  margin-block-start: 8px;
-}
-.hero-primary,
-.hero-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  gap: 8px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-}
-.hero-primary {
-  padding: 14px 24px;
-  border-radius: var(--radius-pill);
-}
-.hero-primary--static {
-  background: var(--color-surface);
-  border: 1px solid var(--color-accent);
-  color: var(--color-text);
-}
-.hero-secondary { color: var(--color-muted); padding: 12px 8px; }
-.hero-secondary:hover { color: var(--color-accent); }
-.hero-primary:focus-visible,
-.hero-secondary:focus-visible { outline-color: var(--color-accent); }
-.hero-scroll {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  color: var(--color-muted);
-  text-decoration: none;
-  transition: color var(--motion-fast), border-color var(--motion-fast);
-}
-.hero-scroll:hover { border-color: var(--color-accent); color: var(--color-accent); }
-
-@media (max-width: 759px) {
-  .cinematic-hero {
-    --hero-name-size: clamp(2.7rem, 10vw, 5.3rem);
-    --hero-line: clamp(62px, 12vw, 104px);
-    min-height: min(660px, 84svh);
-    padding-block: 56px 94px;
-    scroll-margin-top: 16px;
+.hero-email { align-self: end; margin-bottom: 5px; }
+@media (max-width: 740px) {
+  .cinematic-hero { padding-block: 100px 60px; }
+  .cinematic-hero__inner {
+    max-width: 575px;
+    grid-template-areas: "status" "." "name" "build" "." "bio" "email";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(24px, 1fr) auto auto 1fr auto auto;
+    row-gap: clamp(10px, 1.7svh, 20px);
   }
-  .cinematic-hero__inner { gap: 14px; }
-  .hero-name-static { letter-spacing: -0.055em; }
-  .hero-role { font-size: 0.98rem; max-width: 30ch; min-height: 2.2em; }
-  .hero-intro { max-width: 32ch; }
-}
-
-@media (max-width: 330px) {
-  .cinematic-hero { --hero-name-size: clamp(2.25rem, 10vw, 3rem); }
-  .hero-actions { gap: 8px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-scroll { transition: none; }
-}
-
-/* Stage 2C: allow the cinematic hero to extend beneath the floating header. */
-.cinematic-hero {
-  min-height: 100svh;
-  padding-block: clamp(104px, 14vh, 152px) clamp(72px, 10vh, 118px);
-  scroll-margin-top: 0;
-}
-.hero-rotating-text {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  align-items: center;
-  width: min(85vw, 24ch);
-  min-height: 1.5em;
-  overflow: hidden;
-}
-.hero-rotating-text > .text-rotate {
-  grid-area: 1 / 1;
-  justify-content: center;
-}
-/* The upstream Star Border canvas intentionally overhangs its button. */
-.hero-primary.star-border > .star-border__light {
-  max-width: none;
-}
-@media (max-width: 759px) {
-  .cinematic-hero {
-    min-height: 100svh;
-    padding-block: 104px 92px;
-    scroll-margin-top: 0;
+  .hero-status { place-self: center start; margin-left: 5px; font-size: clamp(.72rem, 3.4vw, .9rem); }
+  .hero-name-stage { width: 100%; height: min(30vw, 160px); }
+  .hero-name-static { font-size: min(17vw, 6.6rem); }
+  .hero-intro { margin-bottom: 8px; }
+  .hero-email { margin-bottom: 0; }
+  .hero-terrain {
+    mask-image: linear-gradient(transparent 4%, #0004 145px, #000 34% 52%, #0003 64%, #0002 82%, transparent);
   }
+  .hero-terrain .topography-container {
+    mask-image: radial-gradient(ellipse 77% 23% at 50% 42%, #0001 28%, #0003 62%, #000);
+  }
+  .hero-terrain .topography-canvas { mask-image: none; }
+}
+@media (max-width: 315px) {
+  .hero-status { max-width: 100px; text-align: left; line-height: 1.4; }
 }

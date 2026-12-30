@@ -1,0 +1,16 @@
+.hero-background-preview {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 50% 54%, transparent 18%, #0001 46%, #000e 83%);
+}
+.hero-background-preview[data-bg="aurora"] {
+  mask-image: none;
+}
+.preview-particles {
+  position: absolute;
+  inset: 0;
+}
+.hero-background-preview .aurora-container {
+  mask-image: linear-gradient(#000, #0009 28%, transparent 66%);
+}

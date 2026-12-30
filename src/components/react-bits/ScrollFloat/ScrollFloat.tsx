@@ -161,6 +161,9 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
       const t = timing(p);
       return Math.sin(t * Math.PI * 2.5) * Math.pow(1 - t, 2.6);
     };
+    // Register the scroller even on a reduced-motion load so GSAP can restore
+    // its position when the first animated heading is enabled mid-page.
+    ScrollTrigger.getScrollFunc(scroller);
     const mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {

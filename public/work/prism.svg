@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="sky" r=".65">
+      <stop stop-color="#234bae"/><stop offset=".56" stop-color="#101b51"/><stop offset="1" stop-color="#070922"/>
+    </radialGradient>
+    <linearGradient id="crystal" x1="0" y1="0" x2="1" y2=".45">
+      <stop stop-color="#58deff"/><stop offset=".28" stop-color="#3169ea"/><stop offset=".47" stop-color="#0b185c"/>
+      <stop offset=".92" stop-color="#14287d"/><stop offset="1" stop-color="#a690ff"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".18" y2="1">
+      <stop stop-color="#e0feff"/><stop offset=".4" stop-color="#2765f9"/><stop offset=".66" stop-color="#13248c"/><stop offset="1" stop-color="#85edff"/>
+    </linearGradient>
+    <linearGradient id="spectrum" x2="0" y2="1">
+      <stop stop-color="#2dfcff"/><stop offset=".27" stop-color="#2684ff"/><stop offset=".48" stop-color="#747bff"/>
+      <stop offset=".76" stop-color="#c27bff"/><stop offset="1" stop-color="#ff8ebf"/>
+    </linearGradient>
+    <radialGradient id="flare">
+      <stop stop-color="white"/><stop offset=".12" stop-color="#8deeff"/><stop offset="1" stop-color="#428aff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+    <pattern id="dots" width="38" height="38" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#c5e6ff" opacity=".3"/></pattern>
+    <g id="rays">
+      <path d="M-10 288 502 341" stroke="#dcffff" stroke-width="6"/>
+      <path d="M500 341 742 284 1220 58M500 341 753 312 1220 143M500 341 766 344 1220 254M500 341 780 375 1220 372M500 341 794 409 1220 502M500 341 808 437 1220 607" stroke="url(#spectrum)" stroke-width="8"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1200V675H0z"/>
+  <path fill="url(#dots)" d="M0 0H1200V675H0z"/>
+  <g stroke="#98beff" opacity=".25" transform="rotate(-14 600 340)">
+    <ellipse cx="600" cy="340" rx="534" ry="200"/><ellipse cx="600" cy="340" rx="590" ry="241"/>
+    <ellipse cx="600" cy="340" rx="648" ry="280" stroke-dasharray="8 12"/>
+  </g>
+  <path d="M322 533 576 91 665 108 862 522 764 579Z" fill="url(#edge)" stroke="#cbf8ff" stroke-width="3"/>
+  <path d="M322 533 576 91 764 579Z" fill="url(#crystal)" stroke="#9ceaff" stroke-width="5"/>
+  <path d="M345 522 575 121 746 560 423 484 665 108 764 579 574 98 862 522 423 484 345 522Z" stroke="#a8e8ff" opacity=".6" stroke-width="2"/>
+  <path d="M576 91 665 108 862 522Z" fill="#cdfaff" opacity=".25"/>
+  <path d="M323 533 423 484 862 522 764 579Z" fill="url(#edge)" opacity=".82"/>
+  <path d="M500 341 1220 56 1220 610Z" fill="url(#spectrum)" opacity=".18"/>
+  <use href="#rays" filter="url(#glow)" stroke-width="15"/>
+  <use href="#rays" transform="translate(0 8)" opacity=".28"/>
+  <use href="#rays"/>
+  <path d="M-5 287 501 341 742 284 1220 58M500 341 808 437 1220 607" stroke="white" stroke-width="2.5"/>
+  <ellipse cx="500" cy="341" rx="136" ry="105" fill="url(#flare)"/>
+  <ellipse cx="576" cy="91" rx="66" ry="43" fill="url(#flare)"/>
+  <ellipse cx="746" cy="285" rx="62" ry="47" fill="url(#flare)"/>
+  <ellipse cx="765" cy="578" rx="92" ry="38" fill="url(#flare)"/>
+</svg>
