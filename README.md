@@ -17,6 +17,12 @@ Validate the project:
     npm run lint -- --deny-warnings
     npm run build
 
+## Production deployments
+
+The Vercel project `portfolio` tracks `main` on GitHub. Each push to that branch
+triggers a production build for [the live portfolio](https://portfolio-sage-nine-96.vercel.app/).
+Check the commit SHA and deployment status in Vercel before verifying a release.
+
 ## Vercel security
 
 Deploy the Vite build from `dist`. Keep the Vite dev and preview servers local.
@@ -27,7 +33,8 @@ the animations. Keep secrets out of browser code and all `VITE_*` variables.
 
 ### One-time firewall setup
 
-After creating or importing the project, sign in and link this directory to that
+The production project already has this rule enabled. Skip this step for normal
+deployments. For a new project, sign in and link this directory to that
 project. Run these commands from the project root.
 
     npx vercel@69.11.1 login
